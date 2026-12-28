@@ -10,7 +10,7 @@ const char* password = "<REPLACE_WIFI_PASSWORD>";
 #define BOTtoken "<REPLACE_TELEGRAM_TOKEN>"  // your Bot Token (Get from Botfather)
 
 
-#define CHAT_ID "752552192"
+#define CHAT_ID "<REPLACE_FIXED_CHAT_ID>"
 int count=0;
 
 
