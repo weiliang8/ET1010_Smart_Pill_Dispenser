@@ -1,0 +1,129 @@
+# Smart Pill Dispenser
+
+A microcontroller-based pill dispenser that reminds elderly users to take their medication and alerts a caregiver on Telegram when a dose is missed.
+
+Built for **ET1010: Microcontroller Applications**, Singapore Polytechnic.
+
+![Smart Pill Dispenser prototype](images/prototype.png)
+
+## Problem
+
+Elderly people with several chronic conditions often take many medicines. They may forget a dose, or take the wrong amount or the wrong tablet. Our dispenser releases one pill at a set interval and lets a caregiver know if it is left uncollected.
+
+## Features
+
+- Timed dispensing, set up on a 4x4 keypad
+- LCD showing the time, next dose and pills left
+- LED and buzzer alert when a pill is due
+- Infrared sensor to detect pill collection
+- Telegram alerts for missed doses, low stock and an empty cartridge
+- Dispensing works without internet (Wi-Fi is only needed for alerts)
+
+## System Overview
+
+![Block diagram](images/block-diagram.png)
+
+The PIC18F4550 is the main microcontroller and runs the dispenser.
+
+### PIC to NodeMCU Signalling
+
+The NodeMCU ESP8266 handles the Telegram alerts because it has built-in Wi-Fi. The PIC18F4550 triggers each alert by sending it a code using 2-bit parallel GPIO signalling (one-way, from RC6 and RC7).
+
+![2-bit signalling from the PIC18F4550 to the NodeMCU](images/signalling.png)
+
+## Hardware
+
+| Component | Qty |
+|---|---|
+| Microcontroller PIC18F4550 | 1 |
+| NodeMCU Amica ESP8266 | 1 |
+| 4x4 keypad | 1 |
+| Alphanumeric LCD | 1 |
+| HS-422 servo | 2 |
+| FS90R continuous rotation servo | 1 |
+| Infrared sensor | 1 |
+| Push button | 1 |
+| Mini buzzer | 1 |
+| Red LED | 1 |
+
+### Pin Connections (PIC18F4550)
+
+| Pin | Connected to |
+|---|---|
+| RA0 | Push button (refill / stop alarm) |
+| RA1 | LED |
+| RA4 | Infrared sensor (low when triggered) |
+| RA5 | Buzzer |
+| RB0-RB3 | Keypad encoder data |
+| RB5 | Keypad encoder data available |
+| RC0 | Carousel servo |
+| RC1 | Top hatch servo |
+| RC2 | Bottom hatch servo |
+| RC6 | ESP8266 GPIO14 (D5) |
+| RC7 | ESP8266 GPIO12 (D6) |
+| RD0-RD3 | LCD data (4-bit mode) |
+| RD4 / RD5 / RD6 | LCD EN / WR / RS |
+
+
+
+## How It Works
+
+1. **Refill:** the top hatch opens. Load 4 pills, press button for pill carousel turn into new slot after each one.
+2. **Set time:** enter the current time as `hhmmss` (24-hour).
+3. **Set interval:** enter the time between doses as `hhmmss`.
+4. **Dispense:** when a dose is due, the carousel turns, the bottom hatch opens, and the LED and buzzer switch on.
+5. **Collect:** the infrared sensor or button ends the alert. After 10 seconds without either, the dose is marked as not taken.
+6. **Repeat:** the next dose is scheduled one interval later. When the cartridge is empty, press the button to refill.
+
+![LCD showing the reminder](images/lcd-alert.png)
+
+## Telegram Alerts
+
+| Event | RC6 | RC7 | Message |
+|---|---|---|---|
+| Dose missed | 0 | 1 | Medicine not taken |
+| 2 pills left | 1 | 0 | Pill is running low |
+| Cartridge empty | 1 | 1 | The pill cartridge is empty, please refill pill now |
+
+## Repository Structure
+
+```
+Main_Microcontroller_Program/        MPLAB X project for the PIC18F4550
+  mapp_project_latest_v9.X/
+    newmain.c                        Main program and dispensing logic
+    lcd_utilities.c                  LCD driver
+    keypad_utilities.c               Keypad input
+    delays_utilities.c               Delay functions
+Telegram_notification_script_for_esp/
+  TelexEsp/TelexEsp.ino              ESP8266 Telegram sketch
+images/                              README images
+```
+
+## Getting Started
+
+### PIC18F4550
+
+1. Open `mapp_project_latest_v9.X` in MPLAB X IDE.
+2. Select the XC8 compiler (the project was set up with v1.35).
+3. Check the configuration bits for your board. The source does not set them, and the timing assumes a 48 MHz clock.
+4. Build and program the board.
+
+### ESP8266
+
+1. In Arduino IDE, install the ESP8266 board package.
+2. Install the `UniversalTelegramBot` and `ArduinoJson` libraries.
+3. Create a bot with Telegram's BotFather and get your chat ID.
+4. In `TelexEsp.ino`, fill in your Wi-Fi name, password, bot token and chat ID. Do not commit these.
+5. Upload the sketch. The bot sends "Bot started up" once connected.
+
+Connect the two boards with a common ground.
+
+## Design
+
+### Concept Sketch
+
+![Concept sketch](images/concept-sketch.jpg)
+
+### 3D Design
+
+![3D design of the pill cartridge](images/3d-design.gif)
