@@ -4,8 +4,6 @@ A microcontroller-based pill dispenser that reminds elderly users to take their 
 
 Built for **ET1010: Microcontroller Applications**, Singapore Polytechnic.
 
-![Smart Pill Dispenser prototype](images/prototype.png)
-
 ## Problem
 
 Elderly people with several chronic conditions often take many medicines. They may forget a dose, or take the wrong amount or the wrong tablet. Our dispenser releases one pill at a set interval and lets a caregiver know if it is left uncollected.
@@ -21,15 +19,13 @@ Elderly people with several chronic conditions often take many medicines. They m
 
 ## System Overview
 
-![Block diagram](images/block-diagram.png)
+![Block diagram](images/block-diagram.jpg)
 
-The PIC18F4550 is the main microcontroller and runs the dispenser.
+Microntroller PIC18F4550 is the main microcontroller and runs the dispenser.
 
-### PIC to NodeMCU Signalling
+NodeMCU ESP8266 handles the Telegram alerts because it has built-in Wi-Fi. 
 
-The NodeMCU ESP8266 handles the Telegram alerts because it has built-in Wi-Fi. The PIC18F4550 triggers each alert by sending it a code using 2-bit parallel GPIO signalling (one-way, from RC6 and RC7).
 
-![2-bit signalling from the PIC18F4550 to the NodeMCU](images/signalling.png)
 
 ## Hardware
 
@@ -64,20 +60,7 @@ The NodeMCU ESP8266 handles the Telegram alerts because it has built-in Wi-Fi. T
 | RD0-RD3 | LCD data (4-bit mode) |
 | RD4 / RD5 / RD6 | LCD EN / WR / RS |
 
-
-
-## How It Works
-
-1. **Refill:** the top hatch opens. Load 4 pills, press button for pill carousel turn into new slot after each one.
-2. **Set time:** enter the current time as `hhmmss` (24-hour).
-3. **Set interval:** enter the time between doses as `hhmmss`.
-4. **Dispense:** when a dose is due, the carousel turns, the bottom hatch opens, and the LED and buzzer switch on.
-5. **Collect:** the infrared sensor or button ends the alert. After 10 seconds without either, the dose is marked as not taken.
-6. **Repeat:** the next dose is scheduled one interval later. When the cartridge is empty, press the button to refill.
-
-![LCD showing the reminder](images/lcd-alert.png)
-
-## Telegram Alerts
+## Telegram Alerts  
 
 | Event | RC6 | RC7 | Message |
 |---|---|---|---|
@@ -85,17 +68,51 @@ The NodeMCU ESP8266 handles the Telegram alerts because it has built-in Wi-Fi. T
 | 2 pills left | 1 | 0 | Pill is running low |
 | Cartridge empty | 1 | 1 | The pill cartridge is empty, please refill pill now |
 
+PIC18F4550 triggers each alert by sending it a code using 2-bit parallel GPIO signalling (one-way, from RC6 and RC7).
+
+![LCD showing the reminder](images/telegram-alert-trigger.jpg)
+
+
+
+## How It Works
+
+1. **Refill:** the top hatch opens. Load 4 pills, press button for pill carousel turn into new slot after each one.
+![LCD showing the reminder](images/refill-pill.gif)
+
+2. **Set time:** enter the current time as `hhmmss` (24-hour).
+![Set up time](images/setup-time.gif)
+
+3. **Set interval:** enter the time between doses as `hhmmss`.
+![Set up interval](images/setup-pill-dispense-interval.gif)
+
+4. **Dispense:** when a dose is due, the carousel turns, the bottom hatch opens, and the LED and buzzer switch on.
+![Dispense](images/dispense.gif)
+
+
+5. **Collect:** the infrared sensor or button ends the alert. After 10 seconds without either, the dose is marked as not taken.  
+   ![Collect](images/collect-pill.gif)
+
+6. **Repeat:** the next dose is scheduled one interval later.
+ When the cartridge is empty, press the button to refill.
+
+    ![LCD showing the reminder](images/alert.gif)
+
+7. **Telegram alert:** the caregiver gets a Telegram message when a dose is missed, pills running low, or the cartridge is empty.
+
+    ![Telegram alert messages](images/telegram-alert.gif)
+
+
 ## Repository Structure
 
 ```
 Main_Microcontroller_Program/        MPLAB X project for the PIC18F4550
   mapp_project_latest_v9.X/
-    newmain.c                        Main program and dispensing logic
+    newmain.c                        Main program
     lcd_utilities.c                  LCD driver
     keypad_utilities.c               Keypad input
     delays_utilities.c               Delay functions
 Telegram_notification_script_for_esp/
-  TelexEsp/TelexEsp.ino              ESP8266 Telegram sketch
+  TelexEsp/TelexEsp.ino              ESP8266 Telegram Alert Program
 images/                              README images
 ```
 
