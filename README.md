@@ -99,7 +99,7 @@ PIC18F4550 triggers each alert by sending it a code using 2-bit parallel GPIO si
 
 7. **Telegram alert:** the caregiver gets a Telegram message when a dose is missed, pills running low, or the cartridge is empty.
 
-    ![Telegram alert messages](images/telegram-alert.gif)
+    ![Telegram alert messages](images/telegram-alert.jpg)
 
 
 ## Repository Structure
