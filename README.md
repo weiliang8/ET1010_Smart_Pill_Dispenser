@@ -1,12 +1,12 @@
+Built for **ET1010: Microcontroller Applications**, AY2021/2022 Semester 1, Singapore Polytechnic
+
 # Smart Pill Dispenser
 
-A microcontroller-based pill dispenser that reminds elderly users to take their medication and alerts a caregiver on Telegram when a dose is missed.
-
-Built for **ET1010: Microcontroller Applications**, AY2021/2022 Semester 1, Singapore Polytechnic.
+A microcontroller-based pill dispenser that reminds elderly users to take their medication and alerts a caregiver on Telegram when a dose is missed
 
 ## Problem
 
-Elderly people with several chronic conditions often take many medicines. They may forget a dose, or take the wrong amount or the wrong tablet. Our dispenser releases one pill at a set interval and lets a caregiver know if it is left uncollected.
+Elderly people with several chronic conditions often take many medicines. They may forget a dose, or take the wrong amount or the wrong tablet. Our dispenser releases one pill at a set interval and lets a caregiver know if it is left uncollected
 
 ## Features
 
@@ -120,20 +120,20 @@ images/                              README images
 
 ### PIC18F4550
 
-1. Open `mapp_project_latest_v9.X` in MPLAB X IDE.
-2. Select the XC8 compiler (the project was set up with v1.35).
-3. Check the configuration bits for your board. The source does not set them, and the timing assumes a 48 MHz clock.
-4. Build and program the board.
+1. Open `mapp_project_latest_v9.X` in MPLAB X IDE
+2. Select the XC8 compiler (the project was set up with v1.35)
+3. Check the configuration bits for your board. The source does not set them, and the timing assumes a 48 MHz clock
+4. Build and program the board
 
 ### ESP8266
 
-1. In Arduino IDE, install the ESP8266 board package.
-2. Install the `UniversalTelegramBot` and `ArduinoJson` libraries.
-3. Create a bot with Telegram's BotFather and get your chat ID.
-4. In `TelexEsp.ino`, fill in your Wi-Fi name, password, bot token and chat ID. Do not commit these.
-5. Upload the sketch. The bot sends "Bot started up" once connected.
+1. In Arduino IDE, install the ESP8266 board package
+2. Install the `UniversalTelegramBot` and `ArduinoJson` libraries
+3. Create a bot with Telegram's BotFather and get your chat ID
+4. In `TelexEsp.ino`, fill in your Wi-Fi name, password, bot token and chat ID. Do not commit these
+5. Upload the sketch. The bot sends "Bot started up" once connected
 
-Connect the two boards with a common ground.
+Connect the two boards with a common ground
 
 ## Design
 
