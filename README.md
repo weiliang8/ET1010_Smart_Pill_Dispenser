@@ -2,7 +2,7 @@
 
 A microcontroller-based pill dispenser that reminds elderly users to take their medication and alerts a caregiver on Telegram when a dose is missed.
 
-Built for **ET1010: Microcontroller Applications**, Singapore Polytechnic.
+Built for **ET1010: Microcontroller Applications**, AY2021/2022 Semester 1, Singapore Polytechnic.
 
 ## Problem
 
