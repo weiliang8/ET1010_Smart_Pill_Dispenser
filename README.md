@@ -21,10 +21,13 @@ Elderly people with several chronic conditions often take many medicines. They m
 
 ![Block diagram](images/block-diagram.jpg)
 
-Microntroller PIC18F4550 is the main microcontroller and runs the dispenser.
+Microntroller PIC18F4550 is the main microcontroller and runs the dispenser
 
-NodeMCU ESP8266 handles the Telegram alerts because it has built-in Wi-Fi. 
+- Language used: C
 
+NodeMCU ESP8266 handles the Telegram alerts because it has built-in Wi-Fi
+
+- Language used: C++
 
 
 ## Hardware
