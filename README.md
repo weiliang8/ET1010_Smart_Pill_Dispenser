@@ -144,3 +144,11 @@ Connect the two boards with a common ground
 ### 3D Design
 
 ![3D design of the pill cartridge](images/3d-design.gif)
+
+## My Contribution
+
+Built in a team of 3. I worked on the main program:
+
+- Developed the main program flow, from refill and keypad setup to timed dispensing, pill collection and missed-dose alerts
+- Programmed a real-time clock using a 1-second Timer0 interrupt, which keeps time while the main program handles dispensing and schedules the next dose
+- Integrated my teammates' subsystems into the main program: servo motors, infrared sensor, buzzer and Telegram alerts
