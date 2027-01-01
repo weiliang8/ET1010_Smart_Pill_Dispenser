@@ -148,7 +148,7 @@ Connect the two boards with a common ground
 
 ![3D design of the pill cartridge](images/3d-design.gif)
 
-## My Contribution
+## Contribution
 
 Built in a team of 3. I worked on the main program:
 
